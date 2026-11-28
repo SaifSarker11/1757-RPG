@@ -473,7 +473,7 @@ input:-webkit-autofill:focus {
 }
 .theme-preview-olive-deep-wine { --swatch-bg: #2F3A22; --swatch-surface: #6E7445; --swatch-text: #5B1A2A; --swatch-accent: #EFE6D6; }
 .preference-panel { max-width: 29rem; width: calc(100% - 2rem); max-height: calc(100dvh - 2rem); background: var(--color-base-100); color: var(--color-base-content); border: 1px solid color-mix(in oklab, var(--color-base-content) 25%, transparent); border-radius: 8px; padding: 1.5rem; }
-.preference-panel h2 { letter-spacing: 0; color: var(--color-base-content); background: linear-gradient(180deg, #f9d4af 0%, #f9d4af 55%, rgba(249,212,175,.35) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.preference-panel h2 { letter-spacing: 0; }
 .modal::backdrop { background: color-mix(in oklab, var(--color-base-100) 70%, transparent); backdrop-filter: blur(5px); }
 .public-sound-control { position: fixed; bottom: 1rem; right: 1rem; z-index: 70; display: flex; align-items: center; gap: 16px; max-width: calc(100% - 2rem); }
 .public-sound-control > .btn { flex-shrink: 0; min-height: 36px; border-radius: 8px; background: var(--color-base-100); }
@@ -498,13 +498,13 @@ html { transition: background-color .35s, color .35s; }
 .faction-portrait-fade { background: linear-gradient(to top, var(--faction-surface), transparent); }
 
 /* Signed-in council: tactile medallions, unframed game board, restrained court typography. */
-.game-shell { position: relative; isolation: isolate; background: var(--color-base-100); letter-spacing: 0; color: var(--color-base-content); background: linear-gradient(180deg, #f9d4af 0%, #f9d4af 55%, rgba(249,212,175,.35) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.game-shell { position: relative; isolation: isolate; background: var(--color-base-100); letter-spacing: 0; }
 .game-shell::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, var(--color-base-100), color-mix(in oklab, var(--color-base-100) 88%, var(--color-base-300)) 45%, var(--color-base-100)); }
 .game-header { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 16px; border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 18%, transparent); padding: 0 0 20px; }
 .game-wordmark { font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 800; }
 .game-header-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .game-header-tools > * { flex-shrink: 0; }
-.council-kicker { font: 11px/1.5 var(--font-mono); text-transform: uppercase; color: color-mix(in oklab, var(--color-base-content) 65%, transparent); letter-spacing: 0; color: var(--color-base-content); background: linear-gradient(180deg, #f9d4af 0%, #f9d4af 55%, rgba(249,212,175,.35) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.council-kicker { font: 11px/1.5 var(--font-mono); text-transform: uppercase; color: color-mix(in oklab, var(--color-base-content) 65%, transparent); letter-spacing: 0; }
 .game-shell .btn { border-radius: 4px; letter-spacing: 0; min-height: 40px; }
 .game-shell .input { border-radius: 4px; border-width: 1px; background: color-mix(in oklab, var(--color-base-100) 75%, var(--color-base-300)); min-width: 0; }
 .game-shell .pixel-card { border-radius: 8px !important; border-width: 1px; box-shadow: none; background-image: linear-gradient(155deg, color-mix(in oklab, var(--color-base-100) 82%, var(--color-base-300)), var(--color-base-100)); }
@@ -515,7 +515,7 @@ html { transition: background-color .35s, color .35s; }
 .game-shell .border-4, .game-shell .border-2 { border-width: 1px; }
 .game-shell .glow-primary { animation: none; }
 .game-shell .btn-success { background: var(--color-loyal); color: var(--faction-ink); border: 0; }
-.game-shell .font-historical { letter-spacing: 0; color: var(--color-base-content); background: linear-gradient(180deg, #f9d4af 0%, #f9d4af 55%, rgba(249,212,175,.35) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.game-shell .font-historical { letter-spacing: 0; }
 .dashboard-heading { padding: 48px 0 32px; }
 .dashboard-heading h1 { font-family: var(--font-display); font-size: 56px; line-height: 1.05; margin-top: 12px; }
 .dashboard-heading p { margin-top: 16px; color: color-mix(in oklab, var(--color-base-content) 75%, transparent); }
@@ -608,7 +608,7 @@ html { transition: background-color .35s, color .35s; }
 @media (max-width: 1000px) { .opening-title { font-size: 300px; } .auth-scene { gap: 32px; grid-template-columns: minmax(0,1fr) minmax(320px,400px); } }
 @media (max-width: 640px) {
  .public-sound-control { top: 72px; bottom: auto; right: 16px; }
- .opening-hero { padding-top: 136px; } .opening-hero > .eyebrow { padding-inline: 24px; font-size: 9px; line-height: 1.6; letter-spacing: 0; color: var(--color-base-content); background: linear-gradient(180deg, #f9d4af 0%, #f9d4af 55%, rgba(249,212,175,.35) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+ .opening-hero { padding-top: 136px; } .opening-hero > .eyebrow { padding-inline: 24px; font-size: 9px; line-height: 1.6; letter-spacing: 0; }
  .opening-stage { min-height: 320px; height: 360px; margin-top: 32px; } .opening-title { font-size: 160px; top: 40px; } .opening-duel { width: min(360px,96%); bottom: -8%; } .opening-copy { padding-top: 48px; padding-bottom: 40px; }
  .auth-scene { grid-template-columns: minmax(0,1fr); gap: 0; padding: 128px 24px 64px; } .auth-identity { display: none; } .auth-content { justify-self: center; } .auth-shade { background: linear-gradient(180deg, color-mix(in oklab, var(--color-base-100) 70%, transparent), color-mix(in oklab, var(--color-base-100) 92%, transparent)); } .auth-background { object-position: 65% center; } .auth-content h1 { font-size: 40px; }
  .dashboard-section > label { margin-top: 0; }
