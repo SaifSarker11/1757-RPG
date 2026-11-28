@@ -586,7 +586,8 @@ html { transition: background-color .35s, color .35s; }
 /* The opening duel remains layered over the title, never a separate image band. */
 .opening-hero { display: block; position: relative; overflow: hidden; padding-top: 112px; }
 .opening-stage { position: relative; height: min(580px, calc(100svh - 300px)); min-height: 440px; max-width: 1200px; margin: 40px auto 0; }
-.opening-title { position: absolute; inset: 72px 0 auto; margin: 0; text-align: center; font-size: 360px; font-weight: 900; line-height: .8; letter-spacing: 0; color: var(--color-base-content); background: linear-gradient(180deg, #f9d4af 0%, #f9d4af 55%, rgba(249,212,175,.35) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.opening-title { position: absolute; inset: 72px 0 auto; margin: 0; text-align: center; font-size: 360px; font-weight: 900; line-height: .8; letter-spacing: 0; color: #f9d4af; }
+.opening-title .letter { color: #f9d4af; text-shadow: 0 2px 0 #4f0505, 0 24px 60px rgba(0,0,0,.55); }
 .opening-duel { position: absolute; z-index: 1; bottom: -8%; left: 50%; width: min(580px, 80%); transform: translateX(-50%); }
 .opening-copy { position: relative; z-index: 2; padding-top: 48px; padding-bottom: 64px; background: linear-gradient(180deg, transparent, var(--color-base-100) 32%); }
 .opening-hero + section { padding-top: 64px; }
