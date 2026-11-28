@@ -80,17 +80,6 @@ Role reveal → Discussion → Leader picks ministers → Everyone votes → Min
 - **Mir Jafar's steal:** if Green won on rounds, Mir Jafar gets one guess. Naming **Mir Madan** correctly steals the win for Red.
 - **Jagat Seth's gamble:** if Jagat Seth is in the game, he then names one player: **Mir Jafar** if Green is winning, **Rai Durlabh** if Red is winning. A correct guess wins the whole game for Jagat Seth alone.
 
-- **Artwork:** the original ornamental Nawab–Clive sword duel layered over the **1757** title, with its smooth entrance and scroll effects. Login/signup use the supplied sunset battlefield as a full-screen background; the signed-in dashboard uses the wider battlefield.
-- **Transitions:** eighteen distinct historical illustrations, randomly shuffled without repeats until every scene has appeared. Consecutive repeats across cycles are prevented; the cycle survives page reloads within the tab. Images are preloaded, failed images never leave a blank overlay, and reduced-motion preferences are respected.
-
-### Updated settings screenshots
-
-| Settings | Preview |
-|---|---|
-| Music selection after login | ![Signed-in music selection](doc/screenshots/current/music-signed-in.jpg) |
-| Royal first, with all luxury alternatives | ![Luxury theme picker](doc/screenshots/current/theme-picker-plassey.jpg) |
-| Green Nawab, red EIC, neutral Jagat Seth | ![Faction colours](doc/screenshots/preferences/faction-colours.jpg) |
-
 ## Features
 
 - **Play as a guest or with an account:** email/password or named anonymous guest, via Better Auth.
