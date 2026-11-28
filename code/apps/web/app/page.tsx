@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { OpeningScene3D } from "@/components/three/Scene3D";
 import Link from "next/link";
 import { SiteNav } from "@/components/site/SiteNav";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -17,6 +18,7 @@ export default function Landing() {
       <main>
         {/* Hero — Tabletales composition: gold line, edge-to-edge title, art rising through it */}
         <section className="opening-hero">
+          <OpeningScene3D />
           <p className="eyebrow rise text-center">
             Bengal, 1757 · A kingdom is lost by the hands that betray it
           </p>

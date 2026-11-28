@@ -4,6 +4,8 @@ import type { CSSProperties } from 'react';
 import type { PlayerView } from '@/lib/game-types';
 import { councilIdentity, PHASE_LABELS } from '@/lib/council-display';
 import { COURT } from '@/lib/roles-content';
+import { CouncilScene3D } from '@/components/three/Scene3D';
+import type { TokenState } from '@/components/three/CouncilTable3D';
 
 interface CouncilSeat { userId: string; name: string; isHost: boolean }
 interface Props {
@@ -41,6 +43,11 @@ export function CouncilTable({ players, view, viewerId, onlinePlayers, speakingI
   const green = view?.game.roundResults.filter(r => r.winner === 'GREEN').length ?? 0;
   const red = view?.game.roundResults.filter(r => r.winner === 'RED').length ?? 0;
 
+  const tokens: TokenState[] = [1, 2, 3, 4, 5].map(round => {
+    const result = view?.game.roundResults.find(r => r.round === round);
+    return result ? (result.winner === 'GREEN' ? 'loyal' : 'traitor') : view?.game.round === round ? 'current' : 'pending';
+  });
+
   return <section className="council-stage" aria-label="The Plassey council table">
     <div className="council-caption">
       <span className="council-kicker">Plassey · 23 June 1757</span>
@@ -48,6 +55,7 @@ export function CouncilTable({ players, view, viewerId, onlinePlayers, speakingI
       <span className="council-kicker">{seats.length} seats occupied</span>
     </div>
     <div className="council-board" data-dense={seats.length > 10}>
+      <CouncilScene3D tokens={tokens} seats={seats.length} />
       <div className="council-rim" aria-hidden="true" />
       <div className="council-core">
         <span className="council-kicker">{view ? `Round ${view.game.round} · Attempt ${view.game.attempt}` : 'The court of Bengal'}</span>

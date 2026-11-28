@@ -615,3 +615,17 @@ html { transition: background-color .35s, color .35s; }
 }
 @media (max-width: 360px) { .opening-title { font-size: 148px; } }
 @media (prefers-reduced-motion: reduce) { .auth-background { animation: none; } }
+
+/* 3D layers (three.js) */
+.three-layer { position: absolute; pointer-events: none; }
+.three-layer canvas { pointer-events: none; }
+.three-layer--opening { inset: 0; z-index: 0; opacity: 0; animation: three-fade 1.6s ease 0.3s forwards; mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 70%, transparent); }
+.opening-hero > :not(.three-layer) { position: relative; z-index: 1; }
+.three-layer--council { inset: 6%; z-index: 0; border-radius: 50%; }
+.council-board[data-three] .council-rim { background: transparent; border-color: transparent; box-shadow: none; }
+.council-board[data-three] .council-rim::after { display: none; }
+.council-board[data-three] .council-core { z-index: 1; text-shadow: 0 2px 8px #111; }
+.council-board[data-three] .council-core .round-medallions { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.council-board .council-seat { z-index: 2; }
+@keyframes three-fade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .three-layer--opening { animation: none; opacity: 1; } }
