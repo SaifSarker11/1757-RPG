@@ -298,10 +298,4 @@ The project uses **Vitest** (not “Vtest”). Tests are in `code/packages/game-
 
 The dashboard and room use an Avalon-inspired tabletop layout, adapted to 1757: a circular court table, secret identity medallions, the rotating leader’s crown, minister markers, five battle-round tokens and rejection track. Portraits only reveal your own role or genuine private reveals; faction identity and rules are unchanged. The first-screen settings, battlefield artwork, visible game display-name field and signed-in council screenshots reflect the current interface.
 
-## Transition gallery and current screenshots
-
-![Historical transition scene](doc/screenshots/current/transition-render.jpg)
-
-![Current named-player dashboard](doc/screenshots/current/dashboard.jpg)
-
 The new paintings are generated historical illustrations, visually reviewed for obvious anatomy, equipment and perspective defects; they are not archival images or a guarantee of historical accuracy. The screenshots were captured from real public pages and a completed six-player match. README captures explicitly select the dark Royal Plassey theme, use consistent desktop framing, and wait for transitions to finish. The gallery includes a secret Company–Bengali pact, a British-only warship council, and the somber aftermath of Plassey (an interpretation of the beginning of Bengal’s loss of autonomy, not a claim that all independence ended in one day).
