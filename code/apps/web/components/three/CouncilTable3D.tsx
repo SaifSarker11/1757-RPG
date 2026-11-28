@@ -72,10 +72,6 @@ function Table({ tokens, seats }: { tokens: TokenState[]; seats: number }) {
     <mesh position={[0, 0.005, 0]} rotation-x={-Math.PI / 2}><circleGeometry args={[1.95, 96]} /><meshStandardMaterial map={wood} roughness={0.45} metalness={0.1} /></mesh>
     <mesh position={[0, 0.02, 0]} rotation-x={-Math.PI / 2}><torusGeometry args={[2.0, 0.06, 16, 128]} /><meshStandardMaterial color="#d6a85c" metalness={1} roughness={0.25} /></mesh>
     <mesh position={[0, 0.02, 0]} rotation-x={-Math.PI / 2}><torusGeometry args={[0.95, 0.02, 12, 96]} /><meshStandardMaterial color="#f9d4af" metalness={1} roughness={0.3} /></mesh>
-    {Array.from({ length: Math.max(seats, 6) }, (_, i) => {
-      const a = -Math.PI / 2 + i * Math.PI * 2 / Math.max(seats, 6);
-      return <mesh key={i} position={[Math.cos(a) * 1.75, 0.02, Math.sin(a) * 1.75]} rotation-x={-Math.PI / 2}><ringGeometry args={[0.12, 0.15, 32]} /><meshStandardMaterial color="#f9d4af" metalness={0.8} roughness={0.3} side={THREE.DoubleSide} /></mesh>;
-    })}
     {candles.map(a => <Candle key={a} angle={a} />)}
     {tokens.map((t, i) => <Token key={i} index={i} state={t} />)}
   </group>;
