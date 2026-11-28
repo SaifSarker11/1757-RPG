@@ -48,7 +48,7 @@ function Candle({ angle, still, gold }: { angle: number; still: boolean; gold: T
   const light = useRef<THREE.PointLight>(null);
   useFrame(s => {
     const f = still ? 1 : 1 + Math.sin(s.clock.elapsedTime * 2.1 + angle) * 0.025 + Math.sin(s.clock.elapsedTime * 3.7 + angle * 2) * 0.015;
-    flame.current?.scale.set(1, f, 1);
+    flame.current?.scale.set(0.018, 0.046 * f, 0.018);
     if (light.current) light.current.intensity = 0.45 * f;
   });
   return <group position={[Math.cos(angle) * 1.63, 0.03, Math.sin(angle) * 1.63]}>
