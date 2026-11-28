@@ -80,6 +80,56 @@ Role reveal → Discussion → Leader picks ministers → Everyone votes → Min
 - **Mir Jafar's steal:** if Green won on rounds, Mir Jafar gets one guess. Naming **Mir Madan** correctly steals the win for Red.
 - **Jagat Seth's gamble:** if Jagat Seth is in the game, he then names one player: **Mir Jafar** if Green is winning, **Rai Durlabh** if Red is winning. A correct guess wins the whole game for Jagat Seth alone.
 
+## Look and feel
+
+- **Default royal palette (preserved):**
+  | Colour | Hex | Used for |
+  |---|---|---|
+  | Warm Champagne Gold | `#f9d4af` | headings, body text, highlights, active borders |
+  | Rich Espresso Bronze | `#55362a` | secondary surfaces, card borders, muted accents |
+  | Deep Royal Crimson | `#4f0505` | elevated cards, section gradients, hover states |
+  | Obsidian Black | `#111111` | page background, modals |
+  | Pure Royal Red | `#e01e1e` | primary buttons, active badges, urgent indicators |
+- **Gradients:** surfaces `#111111 → #4f0505`, cards `#4f0505 → #55362a`, primary buttons `#e01e1e → #4f0505` with `#f9d4af` text.
+- **Artwork:** the original ornamental Nawab–Clive sword duel layered over the **1757** title, with its smooth entrance and scroll effects. Login/signup use the supplied sunset battlefield as a full-screen background; the signed-in dashboard uses the wider battlefield.
+- **Transitions:** eighteen distinct historical illustrations, randomly shuffled without repeats until every scene has appeared. Consecutive repeats across cycles are prevented; the cycle survives page reloads within the tab. Images are preloaded, failed images never leave a blank overlay, and reduced-motion preferences are respected.
+
+### Personal themes and music
+
+**Royal Plassey** is the default. The **Theme** picker is available beside Music from the first screen; the selected palette continues through login, dashboard and room.
+
+Royal Plassey remains first and unchanged. The alternatives use all twelve combinations currently published in [Brandlic's luxury palette guide](https://brandlic.studio/9-luxury-color-palettes-that-define-high-end-design-in-2025/), including its three 2026–2027 additions.
+
+| Theme | Reference colours |
+|---|---|
+| Royal Plassey (default) | `#111111` / `#55362a` / `#4f0505` / `#f9d4af` / `#e01e1e` |
+| Midnight Opulence | `#1a1a2e` / `#16213e` / `#0f3460` / `#efc07b` |
+| Golden Hour Elite | `#FEF4D5` / `#F1E49A` / `#E6D17B` / `#2c1810` |
+| Emerald Sophistication | `#0d4c3c` / `#2d5a4a` / `#7ba05b` / `#f4f1eb` |
+| Platinum Prestige | `#2c3e50` / `#34495e` / `#bdc3c7` / `#ecf0f1` |
+| Royal Burgundy | `#722f37` / `#8b1538` / `#a0522d` / `#f5f5dc` |
+| Sapphire Dreams | `#0f1419` / `#1e3a5f` / `#4a90a4` |
+| Rose Gold Romance | `#b76e79` / `#e8b4b8` / `#f7e7ce` / `#ffffff` |
+| Obsidian Elegance | `#0c0c0c` / `#2c2c2c` / `#4a4a4a` / `#bea98e` |
+| Arctic Luxury | `#f8f8ff` / `#e6e6fa` / `#b0c4de` / `#2f4f4f` |
+| Quiet Luxury | `#EDE6DA` / `#D6CBB8` / `#A8998A` / `#4F473F` |
+| Luminous Blue Luxe | `#0B1A33` / `#1D3B6A` / `#2E6FD8` / `#EDE7DC` |
+| Olive & Deep Wine | `#2F3A22` / `#6E7445` / `#5B1A2A` / `#EFE6D6` |
+
+Nawab/Loyalists remain emerald green (`#2f9e5b`), EIC remains red (`#e01e1e`), and Jagat Seth remains neutral light gray (`#D3D3D3`) in every theme. Surface gradients blend each palette's swatches; Rose Gold derives a deeper rose ink for readable text. Preferences are saved on the current browser and origin; Vercel and Render copies have independent preferences.
+
+**Music** appears in the dashboard and room header after guest or account sign-in. Open it to select **Court of Murshidabad**, **Council in Session**, **Eve of Plassey**, or **Off**, and adjust the volume. It is also available before sign-in. Browsers may require a first click to start playback; returning players' Off choice is respected. Music loops across page changes and pauses temporarily for voice chat.
+
+Buttons stay silent and there is no vibration: the music alone carries the atmosphere.
+
+### Updated settings screenshots
+
+| Settings | Preview |
+|---|---|
+| Music selection after login | ![Signed-in music selection](doc/screenshots/current/music-signed-in.jpg) |
+| Royal first, with all luxury alternatives | ![Luxury theme picker](doc/screenshots/current/theme-picker-plassey.jpg) |
+| Green Nawab, red EIC, neutral Jagat Seth | ![Faction colours](doc/screenshots/preferences/faction-colours.jpg) |
+
 ## Features
 
 - **Play as a guest or with an account:** email/password or named anonymous guest, via Better Auth.
@@ -298,4 +348,19 @@ The project uses **Vitest** (not “Vtest”). Tests are in `code/packages/game-
 
 The dashboard and room use an Avalon-inspired tabletop layout, adapted to 1757: a circular court table, secret identity medallions, the rotating leader’s crown, minister markers, five battle-round tokens and rejection track. Portraits only reveal your own role or genuine private reveals; faction identity and rules are unchanged. The first-screen settings, battlefield artwork, visible game display-name field and signed-in council screenshots reflect the current interface.
 
+## Transition gallery and current screenshots
+
+![Historical transition scene](doc/screenshots/current/transition-render.jpg)
+
+![Current named-player dashboard](doc/screenshots/current/dashboard.jpg)
+
 The new paintings are generated historical illustrations, visually reviewed for obvious anatomy, equipment and perspective defects; they are not archival images or a guarantee of historical accuracy. The screenshots were captured from real public pages and a completed six-player match. README captures explicitly select the dark Royal Plassey theme, use consistent desktop framing, and wait for transitions to finish. The gallery includes a secret Company–Bengali pact, a British-only warship council, and the somber aftermath of Plassey (an interpretation of the beginning of Bengal’s loss of autonomy, not a claim that all independence ended in one day).
+
+
+## Refined 3D council
+
+The council uses satin wood grain with subtle relief, aged brass edging, restrained candlelight and a maximum tilt of 0.012 radians. Numbered HTML round markers remain visible above the decorative scene; the canvas never captures clicks. Reduced motion stops the tilt and candle animation, and the original flat board remains available when WebGL is unavailable.
+
+![Six-player council with refined wood and brass](doc/screenshots/current/lobby-host.jpg)
+
+Validation on 28 November 2026: **291 game-engine and 174 API tests passed** with Vitest 3.2.4, including three new bounded-motion checks. GitHub CI/CD passed and the latest game revision reached Vercel and both Render services. A real six-guest lobby and role assignment were exercised. A fresh full-match/browser control pass was interrupted by guest-login rate limiting, so it is not claimed as completed. Earlier match screenshots remain until a fresh complete capture is available. Real-device frame rate and tactile feel cannot be established by software rendering.

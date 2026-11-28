@@ -224,3 +224,12 @@ The dashboard and room use an Avalon-inspired tabletop layout, adapted to 1757: 
 ![Current named-player dashboard](../doc/screenshots/current/dashboard.jpg)
 
 The new paintings are generated historical illustrations, visually reviewed for obvious anatomy, equipment and perspective defects; they are not archival images or a guarantee of historical accuracy. The screenshots were captured from real public pages and a completed six-player match. README captures explicitly select the dark Royal Plassey theme, use consistent desktop framing, and wait for transitions to finish. The gallery includes a secret Company–Bengali pact, a British-only warship council, and the somber aftermath of Plassey (an interpretation of the beginning of Bengal’s loss of autonomy, not a claim that all independence ended in one day).
+
+
+## Refined 3D council
+
+The council uses satin wood grain with subtle relief, aged brass edging, restrained candlelight and a maximum tilt of 0.012 radians. Numbered HTML round markers remain visible above the decorative scene; the canvas never captures clicks. Reduced motion stops the tilt and candle animation, and the original flat board remains available when WebGL is unavailable.
+
+![Six-player council with refined wood and brass](../doc/screenshots/current/lobby-host.jpg)
+
+Validation on 28 November 2026: **291 game-engine and 174 API tests passed** with Vitest 3.2.4, including three new bounded-motion checks. GitHub CI/CD passed and the latest game revision reached Vercel and both Render services. A real six-guest lobby and role assignment were exercised. A fresh full-match/browser control pass was interrupted by guest-login rate limiting, so it is not claimed as completed. Earlier match screenshots remain until a fresh complete capture is available. Real-device frame rate and tactile feel cannot be established by software rendering.
