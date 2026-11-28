@@ -1,90 +1,94 @@
 'use client';
 
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
+import { councilTilt, settle } from '@/lib/council-motion';
 
-export type TokenState = 'loyal' | 'traitor' | 'current' | 'pending';
-const TOKEN_COLOR: Record<TokenState, string> = { loyal: '#1f8a4c', traitor: '#e01e1e', current: '#f9d4af', pending: '#55362a' };
-
-function woodTexture() {
-  const c = document.createElement('canvas');
-  c.width = c.height = 512;
-  const g = c.getContext('2d')!;
-  g.fillStyle = '#240905'; g.fillRect(0, 0, 512, 512);
-  for (let r = 4; r < 256; r += 3 + Math.random() * 5) {
-    g.strokeStyle = `rgba(${55 + Math.random() * 30},${15 + Math.random() * 10},8,${0.25 + Math.random() * 0.3})`;
-    g.lineWidth = 1 + Math.random() * 2;
-    g.beginPath(); g.ellipse(256, 256, r, r * (0.96 + Math.random() * 0.06), Math.random(), 0, Math.PI * 2); g.stroke();
-  }
-  g.strokeStyle = 'rgba(249,212,175,0.35)'; g.lineWidth = 2;
-  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; g.beginPath(); g.moveTo(256 + Math.cos(a) * 120, 256 + Math.sin(a) * 120); g.lineTo(256 + Math.cos(a) * 200, 256 + Math.sin(a) * 200); g.stroke(); }
-  g.beginPath(); g.arc(256, 256, 120, 0, Math.PI * 2); g.stroke();
-  g.beginPath(); g.arc(256, 256, 204, 0, Math.PI * 2); g.stroke();
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-  return t;
+// Semantic material roles; colours are read from the active CSS theme.
+function palette() {
+  const css = getComputedStyle(document.documentElement);
+  const read = (name: string) => new THREE.Color(css.getPropertyValue(name).trim());
+  return { wood: read('--color-base-300'), ink: read('--color-base-100'), gold: read('--color-base-content') };
 }
 
-function Candle({ angle }: { angle: number }) {
+function woodMaps() {
+  const color = document.createElement('canvas');
+  const relief = document.createElement('canvas');
+  color.width = color.height = relief.width = relief.height = 512;
+  const g = color.getContext('2d');
+  const b = relief.getContext('2d');
+  if (!g || !b) return null;
+  const tones = palette();
+  const image = g.createImageData(512, 512);
+  const heights = b.createImageData(512, 512);
+  // Long irregular fibres, joinery seams and satin wear, not concentric cartoon rings.
+  for (let y = 0; y < 512; y++) for (let x = 0; x < 512; x++) {
+    const grain = Math.sin(y * 1.8 + Math.sin(x * 0.014) * 5 + Math.sin(x * 0.043 + y * 0.016) * 2);
+    const pores = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+    const noise = pores - Math.floor(pores);
+    const seam = y % 104 < 2 ? 0.3 : 1;
+    const shade = (0.65 + grain * 0.055 + noise * 0.06) * seam;
+    const tone = tones.ink.clone().lerp(tones.wood, shade);
+    tone.convertLinearToSRGB();
+    const i = (y * 512 + x) * 4;
+    image.data[i] = tone.r * 255; image.data[i + 1] = tone.g * 255; image.data[i + 2] = tone.b * 255; image.data[i + 3] = 255;
+    const height = seam < 1 ? 40 : 150 + grain * 16 + noise * 12;
+    heights.data[i] = heights.data[i + 1] = heights.data[i + 2] = height; heights.data[i + 3] = 255;
+  }
+  g.putImageData(image, 0, 0); b.putImageData(heights, 0, 0);
+  const albedo = new THREE.CanvasTexture(color); albedo.colorSpace = THREE.SRGBColorSpace; albedo.anisotropy = 4;
+  const bump = new THREE.CanvasTexture(relief); bump.anisotropy = 4;
+  return { albedo, bump };
+}
+
+function Candle({ angle, still, gold }: { angle: number; still: boolean; gold: THREE.Color }) {
   const flame = useRef<THREE.Mesh>(null);
   const light = useRef<THREE.PointLight>(null);
   useFrame(s => {
-    const f = 1 + Math.sin(s.clock.elapsedTime * 13 + angle * 7) * 0.08 + Math.sin(s.clock.elapsedTime * 7.3 + angle) * 0.06;
+    const f = still ? 1 : 1 + Math.sin(s.clock.elapsedTime * 2.1 + angle) * 0.025 + Math.sin(s.clock.elapsedTime * 3.7 + angle * 2) * 0.015;
     flame.current?.scale.set(1, f, 1);
-    if (light.current) light.current.intensity = 2.2 * f;
+    if (light.current) light.current.intensity = 0.45 * f;
   });
-  const x = Math.cos(angle) * 1.55, z = Math.sin(angle) * 1.55;
-  return <group position={[x, 0.08, z]}>
-    <mesh position={[0, 0.03, 0]}><cylinderGeometry args={[0.09, 0.11, 0.06, 16]} /><meshStandardMaterial color="#c9a46a" metalness={0.9} roughness={0.3} /></mesh>
-    <mesh position={[0, 0.2, 0]}><cylinderGeometry args={[0.045, 0.05, 0.3, 12]} /><meshStandardMaterial color="#f2e2c8" roughness={0.6} /></mesh>
-    <mesh ref={flame} position={[0, 0.4, 0]}><coneGeometry args={[0.03, 0.12, 8]} /><meshBasicMaterial color="#ffcf7a" /></mesh>
-    <pointLight ref={light} position={[0, 0.5, 0]} color="#ffb060" distance={3} decay={2} />
+  return <group position={[Math.cos(angle) * 1.63, 0.03, Math.sin(angle) * 1.63]}>
+    <mesh><cylinderGeometry args={[0.08, 0.1, 0.04, 32]} /><meshStandardMaterial color={gold} metalness={0.8} roughness={0.48} /></mesh>
+    <mesh position={[0, 0.13, 0]}><cylinderGeometry args={[0.038, 0.043, 0.23, 32]} /><meshStandardMaterial color={gold} roughness={0.8} /></mesh>
+    <mesh ref={flame} position={[0, 0.275, 0]} scale={[0.018, 0.046, 0.018]}><sphereGeometry args={[1, 16, 16]} /><meshBasicMaterial color={gold} toneMapped={false} /></mesh>
+    <pointLight ref={light} position={[0, 0.3, 0]} color={gold} intensity={0.45} distance={1.5} decay={2} />
   </group>;
 }
 
-function Token({ index, state }: { index: number; state: TokenState }) {
-  const ref = useRef<THREE.Mesh>(null);
-  useFrame((s, d) => {
-    if (!ref.current) return;
-    const target = state === 'current' ? 0.2 + Math.sin(s.clock.elapsedTime * 2) * 0.04 : 0.06;
-    ref.current.position.y += (target - ref.current.position.y) * (1 - Math.exp(-6 * Math.min(d, 0.05)));
-    if (state === 'current') ref.current.rotation.y += Math.min(d, 0.05) * 1.2;
-  });
-  return <mesh ref={ref} position={[(index - 2) * 0.34, 0.06, 0.55]} rotation-x={0}>
-    <cylinderGeometry args={[0.13, 0.13, 0.04, 32]} />
-    <meshStandardMaterial color={TOKEN_COLOR[state]} metalness={0.7} roughness={0.3} emissive={TOKEN_COLOR[state]} emissiveIntensity={state === 'pending' ? 0 : 0.25} />
-  </mesh>;
-}
-
-function Table({ tokens, seats }: { tokens: TokenState[]; seats: number }) {
-  const wood = useMemo(woodTexture, []);
+function Table({ still, onReady }: { still: boolean; onReady: () => void }) {
+  const maps = useMemo(woodMaps, []);
+  const tones = useMemo(palette, []);
   const group = useRef<THREE.Group>(null);
+  const ready = useRef(false);
+  useEffect(() => () => { maps?.albedo.dispose(); maps?.bump.dispose(); }, [maps]);
   useFrame((s, d) => {
-    if (!group.current) return;
-    const k = 1 - Math.exp(-2 * Math.min(d, 0.05));
-    group.current.rotation.x += (s.pointer.y * 0.06 - group.current.rotation.x) * k;
-    group.current.rotation.z += (-s.pointer.x * 0.06 - group.current.rotation.z) * k;
+    if (group.current) {
+      group.current.rotation.x = settle(group.current.rotation.x, councilTilt(s.pointer.y, still), d);
+      group.current.rotation.z = settle(group.current.rotation.z, -councilTilt(s.pointer.x, still), d);
+    }
+    if (!ready.current) { ready.current = true; requestAnimationFrame(onReady); }
   });
-  const candles = [0, 1, 2, 3].map(i => i / 4 * Math.PI * 2 + Math.PI / 4);
   return <group ref={group}>
-    <mesh position={[0, -0.12, 0]}><cylinderGeometry args={[2.05, 1.9, 0.24, 96]} /><meshStandardMaterial color="#2a0d05" roughness={0.6} /></mesh>
-    <mesh position={[0, 0.005, 0]} rotation-x={-Math.PI / 2}><circleGeometry args={[1.95, 96]} /><meshStandardMaterial map={wood} roughness={0.45} metalness={0.1} /></mesh>
-    <mesh position={[0, 0.02, 0]} rotation-x={-Math.PI / 2}><torusGeometry args={[2.0, 0.06, 16, 128]} /><meshStandardMaterial color="#d6a85c" metalness={1} roughness={0.25} /></mesh>
-    <mesh position={[0, 0.02, 0]} rotation-x={-Math.PI / 2}><torusGeometry args={[0.95, 0.02, 12, 96]} /><meshStandardMaterial color="#f9d4af" metalness={1} roughness={0.3} /></mesh>
-    {candles.map(a => <Candle key={a} angle={a} />)}
-    {tokens.map((t, i) => <Token key={i} index={i} state={t} />)}
+    <mesh position={[0, -0.1, 0]}><cylinderGeometry args={[2.02, 1.94, 0.2, 96]} /><meshStandardMaterial color={tones.wood} roughness={0.75} /></mesh>
+    <mesh position={[0, 0.005, 0]} rotation-x={-Math.PI / 2}><circleGeometry args={[1.96, 96]} /><meshPhysicalMaterial map={maps?.albedo} bumpMap={maps?.bump} bumpScale={0.012} roughness={0.64} metalness={0} clearcoat={0.18} clearcoatRoughness={0.52} /></mesh>
+    {[1.99, 1.89].map((r, i) => <mesh key={r} position={[0, 0.015, 0]} rotation-x={-Math.PI / 2}><torusGeometry args={[r, i ? 0.008 : 0.027, 12, 128]} /><meshStandardMaterial color={tones.gold} metalness={0.82} roughness={0.46} /></mesh>)}
+    {[0, 1, 2, 3].map(i => <Candle key={i} angle={i * Math.PI / 2 + Math.PI / 4} still={still} gold={tones.gold} />)}
   </group>;
 }
 
-export default function CouncilTable3D({ tokens, seats, still }: { tokens: TokenState[]; seats: number; still: boolean }) {
-  return <Canvas dpr={[1, 1.5]} camera={{ position: [0, 5.2, 1.2], fov: 44 }} frameloop={still ? 'demand' : 'always'} gl={{ antialias: true, alpha: true }}>
-    <ambientLight intensity={0.2} color="#f9d4af" />
-    <directionalLight position={[2, 6, 3]} intensity={0.6} color="#f9d4af" />
+export default function CouncilTable3D({ still, onReady }: { still: boolean; onReady: () => void }) {
+  const tones = useMemo(palette, []);
+  return <Canvas dpr={[1, 1.5]} camera={{ position: [0, 5.5, 0.7], fov: 44 }} frameloop={still ? 'demand' : 'always'} gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}>
+    <ambientLight intensity={0.45} color={tones.gold} />
+    <directionalLight position={[-3, 6, 2]} intensity={1.1} color={tones.gold} />
     <Environment resolution={64}>
-      <Lightformer intensity={0.8} color="#f9d4af" position={[0, 5, 0]} scale={[8, 8, 1]} />
-      <Lightformer intensity={1} color="#e01e1e" position={[-5, 1, -1]} rotation-y={Math.PI / 2} scale={[20, 1, 1]} />
+      <Lightformer intensity={1.3} color={tones.gold} position={[0, 5, 0]} rotation-x={-Math.PI / 2} scale={[6, 6, 1]} />
+      <Lightformer intensity={0.5} color={tones.gold} position={[-5, 2, -1]} rotation-y={Math.PI / 2} scale={[6, 2, 1]} />
     </Environment>
-    <Table tokens={tokens} seats={seats} />
+    <Table still={still} onReady={onReady} />
   </Canvas>;
 }
