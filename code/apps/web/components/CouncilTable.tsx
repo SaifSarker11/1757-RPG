@@ -43,7 +43,7 @@ export function CouncilTable({ players, view, viewerId, onlinePlayers, speakingI
   const green = view?.game.roundResults.filter(r => r.winner === 'GREEN').length ?? 0;
   const red = view?.game.roundResults.filter(r => r.winner === 'RED').length ?? 0;
 
-  const tokens: TokenState[] = [1, 2, 3, 4, 5].map(round => {
+  const tokens: TokenState[] = !view ? [] : [1, 2, 3, 4, 5].map(round => {
     const result = view?.game.roundResults.find(r => r.round === round);
     return result ? (result.winner === 'GREEN' ? 'loyal' : 'traitor') : view?.game.round === round ? 'current' : 'pending';
   });
