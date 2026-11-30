@@ -6,8 +6,9 @@ import { battlefieldScroll } from '@/lib/scroll-progress';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 
-const SMOKE = 42;
-const EMBERS = 260;
+/** Particle budgets: phones get roughly a third of desktop's overdraw. */
+const FULL = { smoke: 42, embers: 260 };
+const LITE = { smoke: 16, embers: 80 };
 
 function groundTexture() {
   const c = document.createElement('canvas');
@@ -46,7 +47,7 @@ function Tree({ position, scale }: { position: [number, number, number]; scale: 
   </group>;
 }
 
-function Smoke() {
+function Smoke({ SMOKE }: { SMOKE: number }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const data = useMemo(() => Array.from({ length: SMOKE }, () => ({
     x: (Math.random() - 0.5) * 30, z: -4 - Math.random() * 18, y: Math.random() * 6, s: 1 + Math.random() * 2.5, v: 0.2 + Math.random() * 0.4,
@@ -68,7 +69,7 @@ function Smoke() {
   </instancedMesh>;
 }
 
-function Embers() {
+function Embers({ EMBERS }: { EMBERS: number }) {
   const ref = useRef<THREE.Points>(null);
   const geo = useMemo(() => {
     const g = new THREE.BufferGeometry();
@@ -106,7 +107,8 @@ function CameraRig() {
   return null;
 }
 
-function Battlefield() {
+function Battlefield({ lite }: { lite: boolean }) {
+  const q = lite ? LITE : FULL;
   const tex = useMemo(groundTexture, []);
   const cannons = useMemo(() => Array.from({ length: 7 }, (_, i) => ({ p: [-10.5 + i * 3.5, 0, -9 - (i % 2) * 2.5] as [number, number, number], r: -0.3 + Math.random() * 0.6 })), []);
   const trees = useMemo(() => Array.from({ length: 26 }, () => ({ p: [(Math.random() - 0.5) * 44, 0, -16 - Math.random() * 10] as [number, number, number], s: 0.9 + Math.random() * 0.9 })), []);
@@ -126,20 +128,20 @@ function Battlefield() {
     </mesh>
     {cannons.map((c, i) => <Cannon key={i} position={c.p} rotation={c.r} />)}
     {trees.map((t, i) => <Tree key={i} position={t.p} scale={t.s} />)}
-    <Smoke />
-    <Embers />
+    <Smoke SMOKE={q.smoke} />
+    <Embers EMBERS={q.embers} />
     <CameraRig />
   </>;
 }
 
-export default function OpeningBattlefield3D({ still }: { still: boolean }) {
+export default function OpeningBattlefield3D({ still, lite = false, active = true }: { still: boolean; lite?: boolean; active?: boolean }) {
   return <Canvas
-    dpr={[1, 1.5]}
+    dpr={lite ? 1 : [1, 1.5]}
     camera={{ position: [0, 2.6, 6], fov: 50 }}
-    frameloop={still ? 'demand' : 'always'}
-    gl={{ antialias: true, powerPreference: 'high-performance' }}
+    frameloop={still || !active ? 'demand' : 'always'}
+    gl={{ antialias: !lite, powerPreference: lite ? 'low-power' : 'high-performance' }}
     onCreated={({ gl }) => gl.domElement.parentElement?.parentElement?.setAttribute('data-scene-ready', 'true')}
   >
-    <Battlefield />
+    <Battlefield lite={lite} />
   </Canvas>;
 }

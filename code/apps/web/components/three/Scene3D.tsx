@@ -22,8 +22,20 @@ export function OpeningScene3D() {
 /** Bounded 3D battlefield for its own landing section; never layered behind the 1757 title. */
 export function BattlefieldSection3D() {
   const { ok, still } = useWebGL();
+  const layer = useRef<HTMLDivElement>(null);
+  const [lite, setLite] = useState(false);
+  const [active, setActive] = useState(false);
+  useEffect(() => { setLite(window.matchMedia('(max-width: 767px), (pointer: coarse)').matches); }, []);
+  // Render only while the section is on screen, so scrolling elsewhere costs no GPU time.
+  useEffect(() => {
+    const el = layer.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '120px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ok]);
   if (!ok) return null;
-  return <div className="three-layer three-layer--section" aria-hidden="true"><Battlefield still={still} /></div>;
+  return <div ref={layer} className="three-layer three-layer--section" aria-hidden="true"><Battlefield still={still} lite={lite} active={active} /></div>;
 }
 
 export function CouncilScene3D() {

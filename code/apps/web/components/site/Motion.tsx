@@ -42,6 +42,7 @@ export function Motion() {
     // Scroll reveals are for the public site; the game screens stay instant and readable.
     if (pathname.startsWith("/room") || pathname.startsWith("/home")) return;
 
+    const phone = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
     const ctx = gsap.context(() => {
       // Hero art drifts up through the title as you scroll, like the Tabletales opener.
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
@@ -83,13 +84,16 @@ export function Motion() {
         onEnter: (batch) =>
           gsap.fromTo(
             batch,
-            { autoAlpha: 0, y: 60, rotationY: -38, rotationX: 12, transformPerspective: 1100, transformOrigin: "50% 100%" },
-            { autoAlpha: 1, y: 0, rotationY: 0, rotationX: 0, duration: 1.2, ease: EASE, stagger: 0.08, overwrite: true, clearProps: "transform" }
+            phone
+              ? { autoAlpha: 0, y: 32, rotationX: 8, transformPerspective: 900, transformOrigin: "50% 100%" }
+              : { autoAlpha: 0, y: 60, rotationY: -38, rotationX: 12, transformPerspective: 1100, transformOrigin: "50% 100%" },
+            { autoAlpha: 1, y: 0, rotationY: 0, rotationX: 0, duration: phone ? 0.8 : 1.2, ease: EASE, stagger: phone ? 0.05 : 0.08, overwrite: true, clearProps: "transform" }
           ),
       });
 
       // Panels lean back and settle flat as they scroll through the viewport.
-      scoped("[data-depth]").forEach((el) => {
+      // Phones skip scrubbed depth: continuous 3D transforms on long panels cost frames on touch scroll.
+      if (!phone) scoped("[data-depth]").forEach((el) => {
         gsap.fromTo(
           el,
           { rotationX: 14, z: -120, transformPerspective: 1400, transformOrigin: "50% 0%" },
