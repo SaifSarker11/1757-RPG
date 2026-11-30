@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { battlefieldScroll } from "@/lib/scroll-progress";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -75,12 +76,30 @@ export function Motion() {
         );
       });
 
-      // Card grids arrive in a stagger.
+      // Cards turn in from depth, like portraits being dealt onto the table.
       ScrollTrigger.batch(scoped(".card-lift, [data-reveal='card']"), {
         start: "top 90%",
         once: true,
         onEnter: (batch) =>
-          gsap.fromTo(batch, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1, ease: EASE, stagger: 0.07, overwrite: true }),
+          gsap.fromTo(
+            batch,
+            { autoAlpha: 0, y: 60, rotationY: -38, rotationX: 12, transformPerspective: 1100, transformOrigin: "50% 100%" },
+            { autoAlpha: 1, y: 0, rotationY: 0, rotationX: 0, duration: 1.2, ease: EASE, stagger: 0.08, overwrite: true, clearProps: "transform" }
+          ),
+      });
+
+      // Panels lean back and settle flat as they scroll through the viewport.
+      scoped("[data-depth]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { rotationX: 14, z: -120, transformPerspective: 1400, transformOrigin: "50% 0%" },
+          { rotationX: 0, z: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 35%", scrub: true } }
+        );
+      });
+
+      // The 3D battlefield camera dollies into the field with scroll.
+      scoped("[data-battlefield]").forEach((el) => {
+        ScrollTrigger.create({ trigger: el, start: "top bottom", end: "bottom top", scrub: true, onUpdate: (st) => { battlefieldScroll.progress = st.progress; } });
       });
 
       // Hairline rules draw left to right.

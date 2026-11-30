@@ -19,6 +19,13 @@ export function OpeningScene3D() {
   return <div className="three-layer three-layer--opening" aria-hidden="true"><Battlefield still={still} /></div>;
 }
 
+/** Bounded 3D battlefield for its own landing section; never layered behind the 1757 title. */
+export function BattlefieldSection3D() {
+  const { ok, still } = useWebGL();
+  if (!ok) return null;
+  return <div className="three-layer three-layer--section" aria-hidden="true"><Battlefield still={still} /></div>;
+}
+
 export function CouncilScene3D() {
   const { ok, still } = useWebGL();
   const layer = useRef<HTMLDivElement>(null);

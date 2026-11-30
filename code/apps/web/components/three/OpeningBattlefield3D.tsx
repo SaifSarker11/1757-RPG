@@ -2,6 +2,7 @@
 
 import { useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { battlefieldScroll } from '@/lib/scroll-progress';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 
@@ -98,7 +99,8 @@ function CameraRig() {
     const t = state.clock.elapsedTime;
     const k = 1 - Math.exp(-2 * Math.min(d, 0.05));
     camera.position.x += (pointer.x * 1.6 + Math.sin(t * 0.1) * 0.8 - camera.position.x) * k;
-    camera.position.y += (2.6 + pointer.y * 0.6 - camera.position.y) * k;
+    camera.position.y += (2.6 + battlefieldScroll.progress * 1.8 + pointer.y * 0.6 - camera.position.y) * k;
+    camera.position.z += (6 - battlefieldScroll.progress * 5 - camera.position.z) * k;
     camera.lookAt(0, 1.4, -8);
   });
   return null;
