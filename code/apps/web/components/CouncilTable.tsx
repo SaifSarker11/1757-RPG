@@ -4,7 +4,6 @@ import type { CSSProperties } from 'react';
 import type { PlayerView } from '@/lib/game-types';
 import { councilIdentity, PHASE_LABELS } from '@/lib/council-display';
 import { COURT } from '@/lib/roles-content';
-import { CouncilScene3D } from '@/components/three/Scene3D';
 
 interface CouncilSeat { userId: string; name: string; isHost: boolean }
 interface Props {
@@ -49,7 +48,6 @@ export function CouncilTable({ players, view, viewerId, onlinePlayers, speakingI
       <span className="council-kicker">{seats.length} seats occupied</span>
     </div>
     <div className="council-board" data-dense={seats.length > 10}>
-      <CouncilScene3D />
       <div className="council-rim" aria-hidden="true" />
       <div className="council-core">
         <span className="council-kicker">{view ? `Round ${view.game.round} · Attempt ${view.game.attempt}` : 'The court of Bengal'}</span>

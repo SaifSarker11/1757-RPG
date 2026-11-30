@@ -5,7 +5,6 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { CourtCard } from "@/components/site/RoleCard";
 import { FACTION_STYLES } from "@/lib/preferences";
 import { BATTLEFIELD_ART } from "@/lib/artwork";
-import { BattlefieldSection3D } from "@/components/three/Scene3D";
 import { COURT, FACTION_META, ROUND_STEPS } from "@/lib/roles-content";
 
 const FEATURED = ["NAWAB_SIRAJ", "MIR_JAFAR", "LUTFUNNESA", "JAGAT_SETH"];
@@ -52,15 +51,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* 3D battlefield — its own section, scroll dollies the camera into the field */}
-        <section className="battlefield-3d" data-battlefield aria-labelledby="field-title">
-          <BattlefieldSection3D />
-          <div className="battlefield-3d__copy mx-auto max-w-6xl px-6">
-            <p className="eyebrow">23 June 1757 · The mango grove at Plassey</p>
-            <h2 id="field-title" className="font-display mt-4 max-w-3xl text-5xl font-semibold leading-tight md:text-6xl">Fifty thousand men. One betrayal decided the day.</h2>
-          </div>
-        </section>
-
         {/* Factions */}
         <section className="mx-auto max-w-6xl px-6 py-28">
           <p className="eyebrow">Choose no side. You are dealt one.</p>
@@ -86,7 +76,7 @@ export default function Landing() {
               </div>
               <Link href="/rules" className="btn btn-outline rounded-full">Full rules →</Link>
             </div>
-            <ol data-depth className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-base-content/10 sm:grid-cols-2 lg:grid-cols-3">
+            <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-base-content/10 sm:grid-cols-2 lg:grid-cols-3">
               {ROUND_STEPS.map((s) => (
                 <li key={s.n} className="group bg-base-100 p-8 transition-colors hover:bg-base-200">
                   <span className="font-mono text-xs text-primary">{s.n}</span>
@@ -114,7 +104,7 @@ export default function Landing() {
 
         {/* Endgame */}
         <section className="mx-auto max-w-6xl px-6">
-          <div data-depth className="hairline grid gap-8 rounded-[2rem] border bg-base-200 p-10 md:grid-cols-2 md:p-14">
+          <div className="hairline grid gap-8 rounded-[2rem] border bg-base-200 p-10 md:grid-cols-2 md:p-14">
             <div>
               <p className="eyebrow">When three rounds are won</p>
               <h2 className="font-display mt-4 text-4xl font-semibold md:text-5xl">The game isn&apos;t over. The knives come out.</h2>
